@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myrna's — Post to Socials</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saddle: #5C3D2E;
+      --saddle-deep: #3E2518;
+      --tan: #D4A76A;
+      --cream: #F5F0E8;
+      --cream-dark: #EDE5D8;
+      --charcoal: #2C2C2C;
+      --rust: #B7603F;
+      --white: #FEFCF9;
+      --good: #4A8C5C;
+      --danger: #C0392B;
+      --fb: #1877F2;
+      --ig: #E4405F;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── PIN GATE ─────────────────────────────────────── */
+    .pin-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .pin-gate.hidden { display: none; }
+
+    .pin-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--saddle-deep);
+      text-align: center;
+    }
+
+    .pin-logo span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--rust);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .pin-input {
+      width: 200px;
+      padding: 16px;
+      font-size: 28px;
+      font-family: var(--font-body);
+      text-align: center;
+      letter-spacing: 12px;
+      border: 2px solid var(--cream-dark);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--saddle);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .pin-input:focus { border-color: var(--tan); }
+    .pin-input.error { border-color: var(--danger); animation: shake 0.4s; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .pin-hint {
+      font-size: 13px;
+      color: var(--rust);
+      opacity: 0.6;
+    }
+
+    /* ── ADMIN PANEL ──────────────────────────────────── */
+    .admin {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 24px 100px;
+    }
+
+    .admin.active { display: block; }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 32px;
+      border-bottom: 1px solid var(--cream-dark);
+      margin-bottom: 32px;
+    }
+
+    .admin-brand {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--saddle-deep);
+    }
+
+    .admin-brand span {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--rust);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .admin-logout {
+      background: none;
+      border: 1px solid var(--cream-dark);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--saddle);
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .admin-logout:hover { border-color: var(--saddle); }
+
+    /* ── POST COMPOSER ────────────────────────────────── */
+    .composer-label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--saddle);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .composer-targets {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .target-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      border: 2px solid var(--cream-dark);
+      border-radius: 10px;
+      background: var(--white);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--charcoal);
+      transition: border-color 0.3s, background 0.3s, transform 0.15s;
+      user-select: none;
+    }
+
+    .target-btn:active { transform: scale(0.97); }
+
+    .target-btn.selected { border-color: var(--saddle); background: rgba(92, 61, 46, 0.05); }
+    .target-btn[data-target="facebook"].selected { border-color: var(--fb); background: rgba(24, 119, 242, 0.06); }
+    .target-btn[data-target="instagram"].selected { border-color: var(--ig); background: rgba(228, 64, 95, 0.06); }
+
+    .target-btn svg { width: 22px; height: 22px; }
+    .target-btn[data-target="facebook"] svg { fill: var(--fb); }
+    .target-btn[data-target="instagram"] svg { fill: var(--ig); }
+
+    .target-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .target-btn.selected .target-check {
+      background: var(--saddle);
+      border-color: var(--saddle);
+    }
+
+    .target-btn[data-target="facebook"].selected .target-check { background: var(--fb); border-color: var(--fb); }
+    .target-btn[data-target="instagram"].selected .target-check { background: var(--ig); border-color: var(--ig); }
+
+    .target-check svg { width: 12px; height: 12px; stroke: white; stroke-width: 3; fill: none; opacity: 0; transition: opacity 0.2s; }
+    .target-btn.selected .target-check svg { opacity: 1; }
+
+    /* Text area */
+    .composer-text {
+      width: 100%;
+      min-height: 140px;
+      padding: 16px;
+      border: 2px solid var(--cream-dark);
+      border-radius: 10px;
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--charcoal);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+      margin-bottom: 8px;
+    }
+
+    .composer-text:focus { border-color: var(--tan); }
+    .composer-text::placeholder { color: #B5A898; }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--rust);
+      opacity: 0.5;
+      text-align: right;
+      margin-bottom: 24px;
+    }
+
+    /* Image upload */
+    .upload-zone {
+      border: 2px dashed var(--cream-dark);
+      border-radius: 10px;
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--tan);
+      background: rgba(212, 167, 106, 0.06);
+    }
+
+    .upload-zone input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      stroke: var(--tan);
+      opacity: 0.5;
+    }
+
+    .upload-text {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--saddle);
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 13px;
+      color: var(--charcoal);
+      opacity: 0.5;
+    }
+
+    /* Image preview */
+    .preview-images {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .preview-images:empty { display: none; }
+
+    .preview-thumb {
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      object-fit: cover;
+      position: relative;
+    }
+
+    .preview-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: white;
+      border: none;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Post button */
+    .post-btn {
+      width: 100%;
+      padding: 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--saddle);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.15s;
+    }
+
+    .post-btn:hover { background: var(--saddle-deep); }
+    .post-btn:active { transform: scale(0.98); }
+    .post-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .post-btn.posting { background: var(--tan); color: var(--saddle-deep); }
+    .post-btn.success { background: var(--good); }
+
+    /* Status */
+    .post-status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .post-status.show { display: block; }
+    .post-status.info { background: rgba(212, 167, 106, 0.15); color: var(--saddle); }
+    .post-status.success { background: rgba(74, 140, 92, 0.12); color: var(--good); }
+    .post-status.error { background: rgba(192, 57, 43, 0.1); color: var(--danger); }
+
+    /* Post history */
+    .history { margin-top: 48px; }
+
+    .history-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--saddle-deep);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .history-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .history-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      color: white;
+    }
+
+    .history-badge.fb { background: var(--fb); }
+    .history-badge.ig { background: var(--ig); }
+
+    .history-date {
+      font-size: 12px;
+      color: var(--charcoal);
+      opacity: 0.5;
+    }
+
+    .history-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--charcoal);
+    }
+
+    .history-empty {
+      font-size: 14px;
+      color: var(--charcoal);
+      opacity: 0.4;
+      padding: 20px 0;
+    }
+
+    /* ── NOT CONNECTED NOTICE ─────────────────────────── */
+    .setup-notice {
+      background: rgba(212, 167, 106, 0.12);
+      border: 1px solid var(--tan);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--saddle);
+    }
+
+    .setup-notice strong { display: block; margin-bottom: 6px; font-size: 15px; }
+    .setup-notice code {
+      background: var(--white);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── PIN GATE ──────────────────────────────────── -->
+  <div class="pin-gate" id="pinGate">
+    <div class="pin-logo">
+      Myrna's
+      <span>Social Poster</span>
+    </div>
+    <input type="password" class="pin-input" id="pinInput" maxlength="4" placeholder="----" inputmode="numeric" autocomplete="off">
+    <div class="pin-hint">Enter your 4-digit PIN</div>
+  </div>
+
+  <!-- ── ADMIN PANEL ─────────────────────────────────── -->
+  <div class="admin" id="adminPanel">
+    <div class="admin-header">
+      <div class="admin-brand">
+        Myrna's
+        <span>Social Poster</span>
+      </div>
+      <button class="admin-logout" id="logoutBtn">Lock</button>
+    </div>
+
+    <div class="setup-notice" id="setupNotice">
+      <strong>Social accounts not connected yet</strong>
+      Facebook and Instagram API access needs to be set up before you can post. The website is live and ready &mdash; social posting will be enabled once API keys are configured.
+    </div>
+
+    <!-- Platform targets -->
+    <label class="composer-label">Post to:</label>
+    <div class="composer-targets">
+      <button class="target-btn selected" data-target="facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        Facebook
+        <div class="target-check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </button>
+      <button class="target-btn selected" data-target="instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+        Instagram
+        <div class="target-check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </button>
+    </div>
+
+    <!-- Compose -->
+    <label class="composer-label">What's happening at the shop?</label>
+    <textarea class="composer-text" id="postText" placeholder="New shipment of Ariat boots just hit the shelves! Come see 'em before they're gone..."></textarea>
+    <div class="char-count"><span id="charCount">0</span> characters</div>
+
+    <!-- Image upload -->
+    <label class="composer-label">Add a photo (optional)</label>
+    <div class="upload-zone" id="uploadZone">
+      <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">
+        <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+      </svg>
+      <div class="upload-text">Tap to add a photo</div>
+      <div class="upload-hint">or drag and drop an image here</div>
+      <input type="file" id="fileInput" accept="image/*" multiple>
+    </div>
+
+    <div class="preview-images" id="previewImages"></div>
+
+    <!-- Post button -->
+    <button class="post-btn" id="postBtn">Post to Socials</button>
+    <div class="post-status" id="postStatus"></div>
+
+    <!-- History -->
+    <div class="history">
+      <div class="history-title">Recent Posts</div>
+      <div id="historyList">
+        <div class="history-empty">No posts yet. Write your first one above!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── CONFIG ──────────────────────────────────────────
+    // PIN is stored hashed; default is "1234" — change this!
+    const PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4'; // sha256("1234")
+
+    // ── HELPERS ─────────────────────────────────────────
+    async function sha256(msg) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function showStatus(msg, type = 'info') {
+      const el = document.getElementById('postStatus');
+      el.textContent = msg;
+      el.className = 'post-status show ' + type;
+    }
+
+    function hideStatus() {
+      document.getElementById('postStatus').className = 'post-status';
+    }
+
+    // ── PIN GATE ────────────────────────────────────────
+    const pinInput = document.getElementById('pinInput');
+    const pinGate = document.getElementById('pinGate');
+    const adminPanel = document.getElementById('adminPanel');
+
+    // Auto-login if session is fresh
+    if (sessionStorage.getItem('myrnas_auth') === 'true') {
+      pinGate.classList.add('hidden');
+      adminPanel.classList.add('active');
+    }
+
+    pinInput.addEventListener('input', async () => {
+      const val = pinInput.value;
+      if (val.length === 4) {
+        const hash = await sha256(val);
+        if (hash === PIN_HASH) {
+          sessionStorage.setItem('myrnas_auth', 'true');
+          pinGate.classList.add('hidden');
+          adminPanel.classList.add('active');
+        } else {
+          pinInput.classList.add('error');
+          pinInput.value = '';
+          setTimeout(() => pinInput.classList.remove('error'), 500);
+        }
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('myrnas_auth');
+      pinGate.classList.remove('hidden');
+      adminPanel.classList.remove('active');
+      pinInput.value = '';
+      pinInput.focus();
+    });
+
+    // ── PLATFORM TOGGLES ────────────────────────────────
+    document.querySelectorAll('.target-btn').forEach(btn => {
+      btn.addEventListener('click', () => btn.classList.toggle('selected'));
+    });
+
+    // ── CHARACTER COUNT ─────────────────────────────────
+    const postText = document.getElementById('postText');
+    const charCount = document.getElementById('charCount');
+    postText.addEventListener('input', () => {
+      charCount.textContent = postText.value.length;
+    });
+
+    // ── IMAGE UPLOAD ────────────────────────────────────
+    const uploadZone = document.getElementById('uploadZone');
+    const fileInput = document.getElementById('fileInput');
+    const previewImages = document.getElementById('previewImages');
+    let selectedFiles = [];
+
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadZone.classList.remove('dragover');
+      addFiles(e.dataTransfer.files);
+    });
+
+    fileInput.addEventListener('change', () => {
+      addFiles(fileInput.files);
+      fileInput.value = '';
+    });
+
+    function addFiles(files) {
+      for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+        if (selectedFiles.length >= 4) break;
+        selectedFiles.push(file);
+      }
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      previewImages.innerHTML = '';
+      selectedFiles.forEach((file, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'preview-wrap';
+
+        const img = document.createElement('img');
+        img.className = 'preview-thumb';
+        img.src = URL.createObjectURL(file);
+
+        const rm = document.createElement('button');
+        rm.className = 'preview-remove';
+        rm.textContent = '\u00d7';
+        rm.onclick = () => {
+          selectedFiles.splice(i, 1);
+          renderPreviews();
+        };
+
+        wrap.append(img, rm);
+        previewImages.append(wrap);
+      });
+    }
+
+    // ── POST ────────────────────────────────────────────
+    const postBtn = document.getElementById('postBtn');
+
+    postBtn.addEventListener('click', async () => {
+      const text = postText.value.trim();
+      const targets = [...document.querySelectorAll('.target-btn.selected')].map(b => b.dataset.target);
+
+      if (!text && selectedFiles.length === 0) {
+        showStatus('Write something or add a photo first!', 'error');
+        return;
+      }
+
+      if (targets.length === 0) {
+        showStatus('Pick at least one platform to post to.', 'error');
+        return;
+      }
+
+      postBtn.disabled = true;
+      postBtn.classList.add('posting');
+      postBtn.textContent = 'Posting...';
+      hideStatus();
+
+      // TODO: Replace with real Meta Graph API calls via Supabase edge function
+      // For now, simulate success and save to local history
+      await new Promise(r => setTimeout(r, 1500));
+
+      // Save to local history
+      const history = JSON.parse(localStorage.getItem('myrnas_posts') || '[]');
+      history.unshift({
+        text,
+        targets,
+        images: selectedFiles.length,
+        date: new Date().toISOString(),
+      });
+      localStorage.setItem('myrnas_posts', JSON.stringify(history.slice(0, 50)));
+
+      // Reset
+      postBtn.classList.remove('posting');
+      postBtn.classList.add('success');
+      postBtn.textContent = 'Posted!';
+      showStatus(`Posted to ${targets.map(t => t === 'facebook' ? 'Facebook' : 'Instagram').join(' & ')}! (Demo mode \u2014 API not connected yet)`, 'success');
+
+      setTimeout(() => {
+        postBtn.classList.remove('success');
+        postBtn.disabled = false;
+        postBtn.textContent = 'Post to Socials';
+        postText.value = '';
+        charCount.textContent = '0';
+        selectedFiles = [];
+        renderPreviews();
+        renderHistory();
+      }, 2500);
+    });
+
+    // ── HISTORY ─────────────────────────────────────────
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      const history = JSON.parse(localStorage.getItem('myrnas_posts') || '[]');
+
+      if (!history.length) {
+        list.innerHTML = '<div class="history-empty">No posts yet. Write your first one above!</div>';
+        return;
+      }
+
+      list.innerHTML = history.slice(0, 20).map(post => {
+        const badges = post.targets.map(t =>
+          `<span class="history-badge ${t === 'facebook' ? 'fb' : 'ig'}">${t === 'facebook' ? 'FB' : 'IG'}</span>`
+        ).join('');
+        const date = new Date(post.date).toLocaleDateString('en-US', {
+          month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+        });
+        const imgNote = post.images ? ` \u00b7 ${post.images} photo${post.images > 1 ? 's' : ''}` : '';
+        return `<div class="history-item">
+          <div class="history-meta">${badges} <span class="history-date">${date}${imgNote}</span></div>
+          <div class="history-text">${post.text.length > 200 ? post.text.slice(0, 200) + '\u2026' : post.text}</div>
+        </div>`;
+      }).join('');
+    }
+
+    renderHistory();
+  </script>
+</body>
+</html>
