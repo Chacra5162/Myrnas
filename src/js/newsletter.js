@@ -3,7 +3,7 @@ export function initNewsletter() {
   if (!form) return;
 
   const input = form.querySelector('input[type="email"]');
-  const msg = form.querySelector('.newsletter-msg');
+  const msg = form.parentElement.querySelector('.newsletter-msg');
   const btn = form.querySelector('button');
 
   form.addEventListener('submit', e => {

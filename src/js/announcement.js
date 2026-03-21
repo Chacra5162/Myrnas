@@ -5,10 +5,9 @@ export function initAnnouncement() {
 
   if (sessionStorage.getItem('myrnas_announce_dismissed')) {
     bar.hidden = true;
+    document.body.classList.remove('has-announcement');
     return;
   }
-
-  document.body.classList.add('has-announcement');
 
   closeBtn.addEventListener('click', () => {
     bar.hidden = true;

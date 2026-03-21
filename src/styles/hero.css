@@ -105,10 +105,6 @@
 
 .hero-cta--outline:hover { background: var(--white); color: var(--black); }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
 @media (max-width: 480px) {
   .hero-actions { flex-direction: column; }
