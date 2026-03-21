@@ -6,7 +6,6 @@
   <title>Myrna's Boots 'N' Bits — English & Western Riding Apparel | Richmond, VA</title>
   <meta name="description" content="Myrna's Boots 'N' Bits — Richmond, Virginia's destination for English and western riding apparel, boots, tack, stable equipment, and accessories since 1974. 17,000 sq ft at 1112 Carmia Way.">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Myrna's Boots 'N' Bits — English & Western Riding Apparel">
   <meta property="og:description" content="English and western riding apparel, boots, tack, and stable equipment. Serving Richmond, VA since 1974.">
   <meta property="og:type" content="website">
@@ -14,25 +13,20 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Myrna's Boots 'N' Bits">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Myrna's Boots 'N' Bits — English & Western Riding Apparel">
   <meta name="twitter:description" content="English and western riding apparel, boots, tack, and stable equipment. Richmond, VA since 1974.">
 
-  <!-- Favicon -->
   <link rel="icon" href="/Myrnas/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/Myrnas/site.webmanifest">
   <meta name="theme-color" content="#1A1A1A">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- App -->
   <script type="module" src="/src/main.js"></script>
 
-  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,469 +43,423 @@
       "postalCode": "23235",
       "addressCountry": "US"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "37.5266",
-      "longitude": "-77.5636"
-    },
+    "geo": { "@type": "GeoCoordinates", "latitude": "37.5266", "longitude": "-77.5636" },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Friday","Saturday"], "opens": "11:00", "closes": "18:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "17:00" }
     ],
     "priceRange": "$$",
-    "currenciesAccepted": "USD",
-    "paymentAccepted": "Cash, Credit Card"
+    "paymentAccepted": "Cash, Credit Card, Debit Card"
   }
   </script>
 </head>
-<body class="has-announcement">
+<body class="has-announcement bg-white text-brand overflow-x-hidden">
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- ── ANNOUNCEMENT BAR ────────────────────────────── -->
-  <div class="announcement-bar" id="announcementBar" role="status">
-    Spring Sale &mdash; 20% off all boots through the end of the month! <a href="#shop">Shop now</a>
-    <button class="announcement-close" id="announcementClose" aria-label="Dismiss announcement">&times;</button>
+  <!-- ANNOUNCEMENT -->
+  <div id="announcementBar" class="bg-brand text-white text-center text-sm font-medium py-2.5 px-6 relative z-[1001]" role="status">
+    Spring Sale &mdash; 20% off all boots through the end of the month. <a href="#shop" class="font-bold underline underline-offset-2">Shop now</a>
+    <button id="announcementClose" class="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-none text-white text-lg opacity-50 hover:opacity-100 cursor-pointer p-1" aria-label="Dismiss announcement">&times;</button>
   </div>
 
-  <!-- ── NAVIGATION ──────────────────────────────────── -->
-  <nav class="nav" id="nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="#" class="nav-brand" aria-label="Myrna's Boots 'N' Bits — Home">
-        <div class="nav-monogram" aria-hidden="true">MB</div>
+  <!-- NAV -->
+  <nav class="site-nav fixed top-0 left-0 right-0 z-[1000] bg-white border-b border-border" id="nav" aria-label="Main navigation">
+    <div class="flex items-center justify-between max-w-[1440px] mx-auto px-6 lg:px-12 h-16">
+      <a href="#" class="flex items-center gap-2.5 no-underline text-brand" aria-label="Myrna's Boots 'N' Bits home">
+        <div class="w-9 h-9 bg-brand flex items-center justify-center text-white font-display font-bold text-sm tracking-wider" aria-hidden="true">MB</div>
         <div>
-          <div class="nav-brand-text">Myrna's</div>
-          <div class="nav-brand-sub">Boots 'N' Bits</div>
+          <div class="font-display font-bold text-xl uppercase tracking-wide leading-none">Myrna's</div>
+          <div class="text-[10px] tracking-[2px] uppercase text-muted">Boots 'N' Bits</div>
         </div>
       </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#shop">Shop</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#location">Visit</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <ul class="hidden md:flex gap-9 list-none" id="navLinks">
+        <li><a href="#about" class="font-semibold text-[13px] tracking-wider uppercase no-underline text-brand hover:text-accent transition-colors">About</a></li>
+        <li><a href="#shop" class="font-semibold text-[13px] tracking-wider uppercase no-underline text-brand hover:text-accent transition-colors">Shop</a></li>
+        <li><a href="#gallery" class="font-semibold text-[13px] tracking-wider uppercase no-underline text-brand hover:text-accent transition-colors">Gallery</a></li>
+        <li><a href="#location" class="font-semibold text-[13px] tracking-wider uppercase no-underline text-brand hover:text-accent transition-colors">Visit</a></li>
+        <li><a href="#faq" class="font-semibold text-[13px] tracking-wider uppercase no-underline text-brand hover:text-accent transition-colors">FAQ</a></li>
+        <li><a href="#contact" class="font-semibold text-[13px] tracking-wider uppercase no-underline text-brand hover:text-accent transition-colors">Contact</a></li>
       </ul>
-      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <button class="nav-hamburger flex md:hidden flex-col gap-[5px] bg-transparent border-none cursor-pointer p-2" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
-  <div class="nav-overlay" id="navOverlay"></div>
+  <div class="hidden fixed inset-0 bg-black/40 z-[999]" id="navOverlay"></div>
 
   <main id="main-content">
 
-    <!-- ── HERO ──────────────────────────────────────── -->
-    <section class="hero" aria-label="Welcome">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="hero-eyebrow">Richmond, Virginia</p>
-        <h1 class="hero-title">
-          Myrna's
-          <span class="hero-title-accent">Boots 'N' Bits</span>
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center relative overflow-hidden bg-brand" aria-label="Welcome">
+      <div class="absolute inset-0 bg-gradient-to-br from-brand to-brand-dark" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-6 lg:px-12 pt-40 pb-24 w-full">
+        <p class="hero-fade hero-fade-1 font-semibold text-xs tracking-[4px] uppercase text-muted-light mb-6">Richmond, Virginia</p>
+        <h1 class="hero-fade hero-fade-2 font-display font-bold text-[clamp(56px,10vw,120px)] leading-[0.92] text-white uppercase -tracking-wide">
+          Myrna's<span class="block text-tan">Boots 'N' Bits</span>
         </h1>
-        <p class="hero-sub">
+        <p class="hero-fade hero-fade-3 text-[clamp(16px,1.8vw,18px)] text-muted-light max-w-lg leading-relaxed mt-8 mb-12">
           English and western riding apparel, boots, tack, stable equipment, and accessories &mdash; serving Central Virginia's equestrian community since 1974.
         </p>
-        <div class="hero-actions">
-          <a href="#shop" class="hero-cta">
+        <div class="hero-fade hero-fade-4 flex flex-wrap gap-4">
+          <a href="#shop" class="inline-flex items-center gap-2.5 bg-accent text-white font-bold text-[13px] tracking-[2px] uppercase no-underline px-10 py-[18px] hover:bg-accent-hover transition-colors">
             Explore the Shop
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#contact" class="hero-cta hero-cta--outline">Get in Touch</a>
+          <a href="#contact" class="inline-flex items-center gap-2.5 bg-transparent text-white font-bold text-[13px] tracking-[2px] uppercase no-underline px-10 py-[18px] border-2 border-white hover:bg-white hover:text-brand transition-colors">Get in Touch</a>
         </div>
       </div>
     </section>
 
-    <!-- ── ABOUT ─────────────────────────────────────── -->
+    <!-- ABOUT -->
     <!-- PLACEHOLDER: All About copy below is fabricated. Replace with the real story. -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-image reveal" role="img" aria-label="Interior of Myrna's shop">
-            <div class="about-image-label" aria-hidden="true">Est. 1974</div>
+    <section class="py-28 bg-white" id="about" aria-labelledby="about-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-20 items-center">
+          <div class="aspect-[4/5] bg-surface relative overflow-hidden reveal" role="img" aria-label="Interior of Myrna's shop">
+            <span class="absolute bottom-6 left-6 text-[11px] tracking-[2px] uppercase text-muted" aria-hidden="true">Est. 1974</span>
           </div>
-          <div class="about-text reveal reveal-d1">
-            <div class="section-label">Our Story</div>
-            <h2 class="section-title" id="about-title">Rooted in the Saddle</h2>
-            <p>Myrna's Boots 'N' Bits was born from a lifelong love of horses and the honest, hardworking people who ride them. What started as a passion for quality equestrian gear grew into Richmond's go-to destination for everything western &mdash; from your first pair of boots to the tack that gets you through competition season.</p>
-            <p>We believe in stocking what works. Every boot, bridle, and belt on our shelves has been chosen with the same care you'd put into selecting a good horse: it's got to be built to last, fit like it was made for you, and look sharp doing it.</p>
-            <p>Whether you're a seasoned rider, a weekend rancher, or just someone who appreciates the western way of life &mdash; you're home here.</p>
-            <div class="about-sig">&mdash; Myrna's Boots 'N' Bits, since 1974</div>
+          <div class="reveal reveal-d1">
+            <p class="font-semibold text-xs tracking-[3px] uppercase text-accent mb-3">Our Story</p>
+            <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-brand mb-5" id="about-title">Rooted in the Saddle</h2>
+            <p class="text-[17px] leading-relaxed text-brand/80 mb-5">Myrna's Boots 'N' Bits was born from a lifelong love of horses and the honest, hardworking people who ride them. What started as a passion for quality equestrian gear grew into Richmond's go-to destination for everything western &mdash; from your first pair of boots to the tack that gets you through competition season.</p>
+            <p class="text-[17px] leading-relaxed text-brand/80 mb-5">We believe in stocking what works. Every boot, bridle, and belt on our shelves has been chosen with the same care you'd put into selecting a good horse: it's got to be built to last, fit like it was made for you, and look sharp doing it.</p>
+            <p class="text-[17px] leading-relaxed text-brand/80 mb-5">Whether you're a seasoned rider, a weekend rancher, or just someone who appreciates the western way of life &mdash; you're home here.</p>
+            <p class="font-semibold text-sm uppercase tracking-wider text-brand mt-8">&mdash; Myrna's Boots 'N' Bits, since 1974</p>
           </div>
         </div>
       </div>
     </section>
 
-
-    <!-- ── SHOP CATEGORIES ───────────────────────────── -->
-    <section class="shop section--dark" id="shop" aria-labelledby="shop-title">
-      <div class="container">
+    <!-- SHOP -->
+    <section class="py-28 bg-brand" id="shop" aria-labelledby="shop-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="reveal">
-          <div class="section-label">What We Carry</div>
-          <h2 class="section-title" id="shop-title">Shop the Collection</h2>
+          <p class="font-semibold text-xs tracking-[3px] uppercase text-tan mb-3">What We Carry</p>
+          <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-white mb-5" id="shop-title">Shop the Collection</h2>
         </div>
-        <div class="shop-grid">
-
-          <div class="shop-card reveal reveal-d1" tabindex="0" role="article" aria-label="Boots">
-            <div class="shop-card-bg"></div>
-            <div class="shop-card-content">
-              <div class="shop-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--tan)"><path d="M7 21h10M5 3h4l1 6H6L5 3zM15 3h4l1 6h-4l-1-6zM3 9h18v4c0 2-1 4-3 5H6c-2-1-3-3-3-5V9z"/></svg></div>
-              <div class="shop-card-name">Boots</div>
-              <div class="shop-card-desc">Western, work, and riding boots from trusted brands</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
+          <div class="shop-card relative aspect-[3/4] overflow-hidden cursor-pointer bg-brand-dark reveal reveal-d1" tabindex="0" role="article" aria-label="Boots">
+            <div class="shop-bg absolute inset-0 bg-brand-dark transition-transform duration-500"></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/65 to-transparent z-10">
+              <div class="mb-4 opacity-70"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 stroke-tan"><path d="M7 21h10M5 3h4l1 6H6L5 3zM15 3h4l1 6h-4l-1-6zM3 9h18v4c0 2-1 4-3 5H6c-2-1-3-3-3-5V9z"/></svg></div>
+              <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-2">Boots</h3>
+              <p class="text-sm text-white/60 leading-relaxed">Western, work, and riding boots from trusted brands</p>
             </div>
-            <div class="shop-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
           </div>
-
-          <div class="shop-card reveal reveal-d2" tabindex="0" role="article" aria-label="Western Wear">
-            <div class="shop-card-bg"></div>
-            <div class="shop-card-content">
-              <div class="shop-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--tan)"><path d="M12 2L8 6l4 2 4-2-4-4zM8 6v14l4 2 4-2V6"/></svg></div>
-              <div class="shop-card-name">Apparel</div>
-              <div class="shop-card-desc">Western shirts, jeans, Carhartt workwear, belts, and buckles</div>
+          <div class="shop-card relative aspect-[3/4] overflow-hidden cursor-pointer bg-brand-dark reveal reveal-d2" tabindex="0" role="article" aria-label="Apparel">
+            <div class="shop-bg absolute inset-0 bg-brand-dark transition-transform duration-500"></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/65 to-transparent z-10">
+              <div class="mb-4 opacity-70"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 stroke-tan"><path d="M12 2L8 6l4 2 4-2-4-4zM8 6v14l4 2 4-2V6"/></svg></div>
+              <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-2">Apparel</h3>
+              <p class="text-sm text-white/60 leading-relaxed">Western shirts, jeans, Carhartt workwear, belts, and buckles</p>
             </div>
-            <div class="shop-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
           </div>
-
-          <div class="shop-card reveal reveal-d3" tabindex="0" role="article" aria-label="Tack and Riding Gear">
-            <div class="shop-card-bg"></div>
-            <div class="shop-card-content">
-              <div class="shop-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--tan)"><path d="M22 8c-1-2-4-4-7-4l-2 4-2-4C8 4 5 6 3 8c-1 2-1 5 1 7l8 7 8-7c2-2 3-5 2-7z"/></svg></div>
-              <div class="shop-card-name">English &amp; Western Tack</div>
-              <div class="shop-card-desc">Saddles, bridles, bits, halters, stable equipment, and riding essentials</div>
+          <div class="shop-card relative aspect-[3/4] overflow-hidden cursor-pointer bg-brand-dark reveal reveal-d3" tabindex="0" role="article" aria-label="English and Western Tack">
+            <div class="shop-bg absolute inset-0 bg-brand-dark transition-transform duration-500"></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/65 to-transparent z-10">
+              <div class="mb-4 opacity-70"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 stroke-tan"><path d="M22 8c-1-2-4-4-7-4l-2 4-2-4C8 4 5 6 3 8c-1 2-1 5 1 7l8 7 8-7c2-2 3-5 2-7z"/></svg></div>
+              <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-2">English &amp; Western Tack</h3>
+              <p class="text-sm text-white/60 leading-relaxed">Saddles, bridles, bits, halters, stable equipment, and riding essentials</p>
             </div>
-            <div class="shop-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
           </div>
-
-          <div class="shop-card reveal reveal-d1" tabindex="0" role="article" aria-label="Hats and Accessories">
-            <div class="shop-card-bg"></div>
-            <div class="shop-card-content">
-              <div class="shop-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--tan)"><ellipse cx="12" cy="16" rx="8" ry="4"/><path d="M4 16c0-4 3.5-10 8-10s8 6 8 10"/><path d="M2 16h20"/></svg></div>
-              <div class="shop-card-name">Hats &amp; Accessories</div>
-              <div class="shop-card-desc">Stetson, Resistol, and Serratelli hats, Brighton jewelry, and more</div>
+          <div class="shop-card relative aspect-[3/4] overflow-hidden cursor-pointer bg-brand-dark reveal reveal-d1" tabindex="0" role="article" aria-label="Hats and Accessories">
+            <div class="shop-bg absolute inset-0 bg-brand-dark transition-transform duration-500"></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/65 to-transparent z-10">
+              <div class="mb-4 opacity-70"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 stroke-tan"><ellipse cx="12" cy="16" rx="8" ry="4"/><path d="M4 16c0-4 3.5-10 8-10s8 6 8 10"/><path d="M2 16h20"/></svg></div>
+              <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-2">Hats &amp; Accessories</h3>
+              <p class="text-sm text-white/60 leading-relaxed">Stetson, Resistol, and Serratelli hats, Brighton jewelry, and more</p>
             </div>
-            <div class="shop-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
           </div>
-
-          <div class="shop-card reveal reveal-d2" tabindex="0" role="article" aria-label="Farm and Ranch Supplies">
-            <div class="shop-card-bg"></div>
-            <div class="shop-card-content">
-              <div class="shop-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;stroke:var(--tan)"><path d="M12 22V8M12 8C12 8 9 5 6 3M12 8c0 0 3-3 6-5M12 12c0 0-4-1-7 0M12 12c0 0 4-1 7 0M12 16c0 0-3-1-6 0M12 16c0 0 3-1 6 0"/></svg></div>
-              <div class="shop-card-name">Farm &amp; Ranch Supplies</div>
-              <div class="shop-card-desc">Feed, fencing, grooming supplies, and everything to keep the barn running</div>
+          <div class="shop-card relative sm:col-span-2 lg:col-span-2 min-h-[320px] overflow-hidden cursor-pointer bg-brand-dark reveal reveal-d2" tabindex="0" role="article" aria-label="Farm and Ranch Supplies">
+            <div class="shop-bg absolute inset-0 bg-brand-dark transition-transform duration-500"></div>
+            <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black/65 to-transparent z-10">
+              <div class="mb-4 opacity-70"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 stroke-tan"><path d="M12 22V8M12 8C12 8 9 5 6 3M12 8c0 0 3-3 6-5M12 12c0 0-4-1-7 0M12 12c0 0 4-1 7 0M12 16c0 0-3-1-6 0M12 16c0 0 3-1 6 0"/></svg></div>
+              <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-2">Farm &amp; Ranch Supplies</h3>
+              <p class="text-sm text-white/60 leading-relaxed">Feed, fencing, grooming supplies, and everything to keep the barn running</p>
             </div>
-            <div class="shop-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ── BRANDS ────────────────────────────────────── -->
-    <section class="brands section--dark" aria-label="Brands we carry">
-      <div class="container">
-        <div class="brands-label reveal">Brands We Carry</div>
-        <ul class="brands-grid reveal reveal-d1" role="list">
-          <li>Ariat</li>
-          <li>Justin</li>
-          <li>Tony Lama</li>
-          <li>Dan Post</li>
-          <li>Nocona</li>
-          <li>Twisted X</li>
-          <li>Stetson</li>
-          <li>Resistol</li>
-          <li>Serratelli</li>
-          <li>Carhartt</li>
-          <li>Brighton</li>
+    <!-- BRANDS -->
+    <section class="py-12 bg-brand border-t border-white/5" aria-label="Brands we carry">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <p class="text-center text-[11px] font-semibold tracking-[3px] uppercase text-muted mb-7 reveal">Brands We Carry</p>
+        <ul class="flex items-center justify-center gap-8 lg:gap-12 flex-wrap list-none reveal reveal-d1" role="list">
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Ariat</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Justin</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Tony Lama</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Dan Post</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Nocona</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Twisted X</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Stetson</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Resistol</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Serratelli</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Carhartt</li>
+          <li class="font-display font-medium text-base text-white opacity-25 hover:opacity-60 transition-opacity tracking-[2px] uppercase whitespace-nowrap">Brighton</li>
         </ul>
       </div>
     </section>
 
-    <!-- ── GALLERY ───────────────────────────────────── -->
-    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="container">
+    <!-- GALLERY -->
+    <section class="py-28 bg-surface" id="gallery" aria-labelledby="gallery-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="reveal">
-          <div class="section-label">From the Shop</div>
-          <h2 class="section-title" id="gallery-title">The Gallery</h2>
+          <p class="font-semibold text-xs tracking-[3px] uppercase text-accent mb-3">From the Shop</p>
+          <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-brand" id="gallery-title">The Gallery</h2>
         </div>
-        <div class="gallery-grid">
-          <div class="gallery-item reveal" data-lightbox="">
-            <div class="gallery-item-bg"></div>
-            <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-1 mt-12">
+          <div class="gallery-item col-span-2 row-span-2 aspect-square lg:aspect-auto overflow-hidden relative cursor-pointer bg-border reveal" data-lightbox="">
+            <div class="gallery-bg w-full h-full bg-border transition-transform duration-500"></div>
+            <div class="gallery-overlay absolute inset-0 flex items-center justify-center transition-colors"><svg class="gallery-icon w-6 h-6 stroke-white opacity-0 scale-75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
           </div>
-          <div class="gallery-item reveal reveal-d1" data-lightbox="">
-            <div class="gallery-item-bg"></div>
-            <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+          <div class="gallery-item aspect-square overflow-hidden relative cursor-pointer bg-border reveal reveal-d1" data-lightbox="">
+            <div class="gallery-bg w-full h-full bg-border transition-transform duration-500"></div>
+            <div class="gallery-overlay absolute inset-0 flex items-center justify-center transition-colors"><svg class="gallery-icon w-6 h-6 stroke-white opacity-0 scale-75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
           </div>
-          <div class="gallery-item reveal reveal-d2" data-lightbox="">
-            <div class="gallery-item-bg"></div>
-            <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+          <div class="gallery-item aspect-square overflow-hidden relative cursor-pointer bg-border reveal reveal-d2" data-lightbox="">
+            <div class="gallery-bg w-full h-full bg-border transition-transform duration-500"></div>
+            <div class="gallery-overlay absolute inset-0 flex items-center justify-center transition-colors"><svg class="gallery-icon w-6 h-6 stroke-white opacity-0 scale-75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
           </div>
-          <div class="gallery-item reveal reveal-d1" data-lightbox="">
-            <div class="gallery-item-bg"></div>
-            <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+          <div class="gallery-item aspect-square overflow-hidden relative cursor-pointer bg-border reveal reveal-d1" data-lightbox="">
+            <div class="gallery-bg w-full h-full bg-border transition-transform duration-500"></div>
+            <div class="gallery-overlay absolute inset-0 flex items-center justify-center transition-colors"><svg class="gallery-icon w-6 h-6 stroke-white opacity-0 scale-75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
           </div>
-          <div class="gallery-item reveal reveal-d2" data-lightbox="">
-            <div class="gallery-item-bg"></div>
-            <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
-          </div>
-          <div class="gallery-item reveal reveal-d3" data-lightbox="">
-            <div class="gallery-item-bg"></div>
-            <div class="gallery-item-overlay"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+          <div class="gallery-item aspect-square overflow-hidden relative cursor-pointer bg-border reveal reveal-d2" data-lightbox="">
+            <div class="gallery-bg w-full h-full bg-border transition-transform duration-500"></div>
+            <div class="gallery-overlay absolute inset-0 flex items-center justify-center transition-colors"><svg class="gallery-icon w-6 h-6 stroke-white opacity-0 scale-75 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── TESTIMONIALS ──────────────────────────────── -->
+    <!-- TESTIMONIALS -->
     <!-- PLACEHOLDER: All testimonials below are fabricated. Replace with real customer reviews. -->
-    <section class="testimonials" aria-labelledby="testimonials-title">
-      <div class="container">
+    <section class="py-28 bg-white" aria-labelledby="testimonials-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="reveal">
-          <div class="section-label">What People Say</div>
-          <h2 class="section-title" id="testimonials-title">From Our Customers</h2>
+          <p class="font-semibold text-xs tracking-[3px] uppercase text-accent mb-3">What People Say</p>
+          <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-brand" id="testimonials-title">From Our Customers</h2>
         </div>
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card reveal reveal-d1">
-            <div class="testimonial-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 80 16" fill="currentColor" style="width:80px;height:16px"><path d="M8 0l2.5 5 5.5.8-4 3.9.9 5.5L8 12.6 3.1 15.2l.9-5.5-4-3.9L5.5 5z"/><path d="M24 0l2.5 5 5.5.8-4 3.9.9 5.5L24 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M40 0l2.5 5 5.5.8-4 3.9.9 5.5L40 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M56 0l2.5 5 5.5.8-4 3.9.9 5.5L56 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M72 0l2.5 5 5.5.8-4 3.9.9 5.5L72 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
-            <p class="testimonial-quote">Best tack shop in the Richmond area, hands down. Myrna knows her stuff and always steers me right on saddle fit. My horses have never been happier.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <blockquote class="bg-surface p-10 relative reveal reveal-d1">
+            <div class="mb-5"><svg viewBox="0 0 80 16" fill="currentColor" class="w-20 h-4 text-accent"><path d="M8 0l2.5 5 5.5.8-4 3.9.9 5.5L8 12.6 3.1 15.2l.9-5.5-4-3.9L5.5 5z"/><path d="M24 0l2.5 5 5.5.8-4 3.9.9 5.5L24 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M40 0l2.5 5 5.5.8-4 3.9.9 5.5L40 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M56 0l2.5 5 5.5.8-4 3.9.9 5.5L56 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M72 0l2.5 5 5.5.8-4 3.9.9 5.5L72 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+            <p class="text-base leading-relaxed text-brand/80 mb-6" aria-label="5 out of 5 stars">Best tack shop in the Richmond area, hands down. Myrna knows her stuff and always steers me right on saddle fit. My horses have never been happier.</p>
             <footer>
-              <cite class="testimonial-author">Sarah M.</cite>
-              <div class="testimonial-detail">Powhatan County rider</div>
+              <cite class="not-italic font-bold text-sm uppercase tracking-wide text-brand">Sarah M.</cite>
+              <div class="text-[13px] text-muted mt-0.5">Powhatan County rider</div>
             </footer>
           </blockquote>
-          <blockquote class="testimonial-card reveal reveal-d2">
-            <div class="testimonial-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 80 16" fill="currentColor" style="width:80px;height:16px"><path d="M8 0l2.5 5 5.5.8-4 3.9.9 5.5L8 12.6 3.1 15.2l.9-5.5-4-3.9L5.5 5z"/><path d="M24 0l2.5 5 5.5.8-4 3.9.9 5.5L24 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M40 0l2.5 5 5.5.8-4 3.9.9 5.5L40 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M56 0l2.5 5 5.5.8-4 3.9.9 5.5L56 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M72 0l2.5 5 5.5.8-4 3.9.9 5.5L72 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
-            <p class="testimonial-quote">Drove 45 minutes for a pair of Ariats and left with boots, a hat, and a new favorite store. The selection is incredible and the prices are fair.</p>
+          <blockquote class="bg-surface p-10 relative reveal reveal-d2">
+            <div class="mb-5"><svg viewBox="0 0 80 16" fill="currentColor" class="w-20 h-4 text-accent"><path d="M8 0l2.5 5 5.5.8-4 3.9.9 5.5L8 12.6 3.1 15.2l.9-5.5-4-3.9L5.5 5z"/><path d="M24 0l2.5 5 5.5.8-4 3.9.9 5.5L24 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M40 0l2.5 5 5.5.8-4 3.9.9 5.5L40 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M56 0l2.5 5 5.5.8-4 3.9.9 5.5L56 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M72 0l2.5 5 5.5.8-4 3.9.9 5.5L72 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+            <p class="text-base leading-relaxed text-brand/80 mb-6" aria-label="5 out of 5 stars">Drove 45 minutes for a pair of Ariats and left with boots, a hat, and a new favorite store. The selection is incredible and the prices are fair.</p>
             <footer>
-              <cite class="testimonial-author">Jake T.</cite>
-              <div class="testimonial-detail">Chesterfield, VA</div>
+              <cite class="not-italic font-bold text-sm uppercase tracking-wide text-brand">Jake T.</cite>
+              <div class="text-[13px] text-muted mt-0.5">Chesterfield, VA</div>
             </footer>
           </blockquote>
-          <blockquote class="testimonial-card reveal reveal-d3">
-            <div class="testimonial-stars" aria-label="5 out of 5 stars"><svg viewBox="0 0 80 16" fill="currentColor" style="width:80px;height:16px"><path d="M8 0l2.5 5 5.5.8-4 3.9.9 5.5L8 12.6 3.1 15.2l.9-5.5-4-3.9L5.5 5z"/><path d="M24 0l2.5 5 5.5.8-4 3.9.9 5.5L24 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M40 0l2.5 5 5.5.8-4 3.9.9 5.5L40 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M56 0l2.5 5 5.5.8-4 3.9.9 5.5L56 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M72 0l2.5 5 5.5.8-4 3.9.9 5.5L72 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
-            <p class="testimonial-quote">I brought my daughter in for her first pair of riding boots. The staff was so patient and helpful. We felt like family from the minute we walked in.</p>
+          <blockquote class="bg-surface p-10 relative reveal reveal-d3">
+            <div class="mb-5"><svg viewBox="0 0 80 16" fill="currentColor" class="w-20 h-4 text-accent"><path d="M8 0l2.5 5 5.5.8-4 3.9.9 5.5L8 12.6 3.1 15.2l.9-5.5-4-3.9L5.5 5z"/><path d="M24 0l2.5 5 5.5.8-4 3.9.9 5.5L24 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M40 0l2.5 5 5.5.8-4 3.9.9 5.5L40 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M56 0l2.5 5 5.5.8-4 3.9.9 5.5L56 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M72 0l2.5 5 5.5.8-4 3.9.9 5.5L72 12.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+            <p class="text-base leading-relaxed text-brand/80 mb-6" aria-label="5 out of 5 stars">I brought my daughter in for her first pair of riding boots. The staff was so patient and helpful. We felt like family from the minute we walked in.</p>
             <footer>
-              <cite class="testimonial-author">Diane R.</cite>
-              <div class="testimonial-detail">Richmond local</div>
+              <cite class="not-italic font-bold text-sm uppercase tracking-wide text-brand">Diane R.</cite>
+              <div class="text-[13px] text-muted mt-0.5">Richmond local</div>
             </footer>
           </blockquote>
         </div>
       </div>
     </section>
 
-
-    <!-- ── LOCATION & HOURS ──────────────────────────── -->
-    <section class="location" id="location" aria-labelledby="location-title">
-      <div class="container">
+    <!-- LOCATION -->
+    <section class="py-28 bg-white" id="location" aria-labelledby="location-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="reveal">
-          <div class="section-label">Come See Us</div>
-          <h2 class="section-title" id="location-title">Visit the Shop</h2>
+          <p class="font-semibold text-xs tracking-[3px] uppercase text-accent mb-3">Come See Us</p>
+          <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-brand" id="location-title">Visit the Shop</h2>
         </div>
-        <div class="location-grid">
-          <div class="location-map reveal">
-            <div class="location-map-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-                <circle cx="12" cy="9" r="2.5"/>
-              </svg>
-              <span>Map Coming Soon</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mt-12">
+          <div class="aspect-[4/3] bg-surface relative overflow-hidden reveal">
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-muted-light">
+              <svg class="w-8 h-8 stroke-muted-light" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <span class="text-[13px] tracking-wider">Map Coming Soon</span>
             </div>
           </div>
-          <div class="location-info reveal reveal-d1">
-            <div class="location-address">
-              Myrna's Boots 'N' Bits
-              <span>1112 Carmia Way, Richmond, VA 23235</span>
-            </div>
-            <table class="hours-table">
+          <div class="reveal reveal-d1 pt-2">
+            <h3 class="font-display font-bold text-[28px] uppercase tracking-wide text-brand leading-tight mb-2">Myrna's Boots 'N' Bits</h3>
+            <p class="text-[15px] text-muted mt-2 mb-8">1112 Carmia Way, Richmond, VA 23235</p>
+            <table class="w-full border-collapse mt-8">
               <caption class="sr-only">Store hours</caption>
-              <tbody>
-                <!-- PLACEHOLDER: Hours sourced from web listings — verify these are current -->
-                <tr><td>Monday</td><td class="hours-closed">Closed</td></tr>
-                <tr><td>Tuesday</td><td class="hours-closed">Closed</td></tr>
-                <tr><td>Wednesday</td><td>11:00 AM &ndash; 6:00 PM</td></tr>
-                <tr><td>Thursday</td><td class="hours-closed">Closed</td></tr>
-                <tr><td>Friday</td><td>11:00 AM &ndash; 6:00 PM</td></tr>
-                <tr><td>Saturday</td><td>11:00 AM &ndash; 6:00 PM</td></tr>
-                <tr><td>Sunday</td><td>1:00 PM &ndash; 5:00 PM</td></tr>
+              <!-- PLACEHOLDER: Hours sourced from web listings — verify these are current -->
+              <tbody class="text-[15px]">
+                <tr class="border-b border-border"><td class="py-3 font-semibold text-brand">Monday</td><td class="py-3 text-right text-accent font-semibold">Closed</td></tr>
+                <tr class="border-b border-border"><td class="py-3 font-semibold text-brand">Tuesday</td><td class="py-3 text-right text-accent font-semibold">Closed</td></tr>
+                <tr class="border-b border-border"><td class="py-3 font-semibold text-brand">Wednesday</td><td class="py-3 text-right text-muted">11:00 AM &ndash; 6:00 PM</td></tr>
+                <tr class="border-b border-border"><td class="py-3 font-semibold text-brand">Thursday</td><td class="py-3 text-right text-accent font-semibold">Closed</td></tr>
+                <tr class="border-b border-border"><td class="py-3 font-semibold text-brand">Friday</td><td class="py-3 text-right text-muted">11:00 AM &ndash; 6:00 PM</td></tr>
+                <tr class="border-b border-border"><td class="py-3 font-semibold text-brand">Saturday</td><td class="py-3 text-right text-muted">11:00 AM &ndash; 6:00 PM</td></tr>
+                <tr><td class="py-3 font-semibold text-brand">Sunday</td><td class="py-3 text-right text-muted">1:00 PM &ndash; 5:00 PM</td></tr>
               </tbody>
             </table>
-            <a href="https://maps.google.com/?q=1112+Carmia+Way+Richmond+VA+23235" target="_blank" rel="noopener" class="location-cta">
+            <a href="https://maps.google.com/?q=1112+Carmia+Way+Richmond+VA+23235" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-8 px-8 py-4 bg-brand text-white no-underline font-bold text-[13px] tracking-[2px] uppercase hover:bg-brand-dark transition-colors">
               Get Directions
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── FAQ ───────────────────────────────────────── -->
+    <!-- FAQ -->
     <!-- PLACEHOLDER: FAQ answers are fabricated. Replace with real policies and info. -->
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="reveal" style="text-align:center">
-          <div class="section-label">Questions?</div>
-          <h2 class="section-title" id="faq-title">Frequently Asked</h2>
+    <section class="py-28 bg-surface" id="faq" aria-labelledby="faq-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <div class="reveal text-center">
+          <p class="font-semibold text-xs tracking-[3px] uppercase text-accent mb-3">Questions?</p>
+          <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-brand" id="faq-title">Frequently Asked</h2>
         </div>
-        <div class="faq-list">
-          <details class="faq-item reveal">
-            <summary>Do you do saddle fittings?
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">Yes! We offer personalized saddle fitting consultations to make sure both you and your horse are comfortable. Just give us a call to schedule an appointment, and bring your horse's measurements if you have them.</div>
+        <div class="max-w-3xl mx-auto mt-12">
+          <details class="border-b border-border group reveal">
+            <summary class="flex items-center justify-between py-6 cursor-pointer font-semibold text-[17px] text-brand list-none select-none hover:text-accent transition-colors">Do you do saddle fittings?<svg class="w-[18px] h-[18px] stroke-muted shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="pb-6 text-[15px] leading-relaxed text-muted max-w-[680px]">Yes! We offer personalized saddle fitting consultations to make sure both you and your horse are comfortable. Just give us a call to schedule an appointment, and bring your horse's measurements if you have them.</p>
           </details>
-          <details class="faq-item reveal reveal-d1">
-            <summary>Can I return boots if they don't fit?
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">Absolutely. Unworn boots can be returned or exchanged within 30 days with your receipt. We want you to love what you walk out with, so we're happy to help you find the right fit.</div>
+          <details class="border-b border-border group reveal reveal-d1">
+            <summary class="flex items-center justify-between py-6 cursor-pointer font-semibold text-[17px] text-brand list-none select-none hover:text-accent transition-colors">Can I return boots if they don't fit?<svg class="w-[18px] h-[18px] stroke-muted shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="pb-6 text-[15px] leading-relaxed text-muted max-w-[680px]">Absolutely. Unworn boots can be returned or exchanged within 30 days with your receipt. We want you to love what you walk out with, so we're happy to help you find the right fit.</p>
           </details>
-          <details class="faq-item reveal reveal-d2">
-            <summary>Do you carry kids' sizes?
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">We sure do. We stock youth boots, riding helmets, and junior-sized western wear. Starting them young is what it's all about!</div>
+          <details class="border-b border-border group reveal reveal-d2">
+            <summary class="flex items-center justify-between py-6 cursor-pointer font-semibold text-[17px] text-brand list-none select-none hover:text-accent transition-colors">Do you carry kids' sizes?<svg class="w-[18px] h-[18px] stroke-muted shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="pb-6 text-[15px] leading-relaxed text-muted max-w-[680px]">We sure do. We stock youth boots, riding helmets, and junior-sized western wear. Starting them young is what it's all about!</p>
           </details>
-          <details class="faq-item reveal reveal-d3">
-            <summary>Do you offer special orders?
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">If we don't have it in stock, we can usually get it. We have direct accounts with all major western and equestrian brands and can place special orders with typical delivery in 5-10 business days.</div>
+          <details class="border-b border-border group reveal reveal-d3">
+            <summary class="flex items-center justify-between py-6 cursor-pointer font-semibold text-[17px] text-brand list-none select-none hover:text-accent transition-colors">Do you offer special orders?<svg class="w-[18px] h-[18px] stroke-muted shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="pb-6 text-[15px] leading-relaxed text-muted max-w-[680px]">If we don't have it in stock, we can usually get it. We have direct accounts with all major western and equestrian brands and can place special orders with typical delivery in 5-10 business days.</p>
           </details>
-          <details class="faq-item reveal reveal-d4">
-            <summary>What forms of payment do you accept?
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">We accept all major credit and debit cards, cash, Apple Pay, and Google Pay. We also offer layaway on purchases over $200.</div>
+          <details class="border-b border-border group reveal reveal-d4">
+            <summary class="flex items-center justify-between py-6 cursor-pointer font-semibold text-[17px] text-brand list-none select-none hover:text-accent transition-colors">What forms of payment do you accept?<svg class="w-[18px] h-[18px] stroke-muted shrink-0 transition-transform duration-300 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <p class="pb-6 text-[15px] leading-relaxed text-muted max-w-[680px]">We accept all major credit and debit cards, cash, Apple Pay, and Google Pay. We also offer layaway on purchases over $200.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ── CONTACT ───────────────────────────────────── -->
-    <section class="contact section--dark" id="contact" aria-labelledby="contact-title">
-      <div class="container">
+    <!-- CONTACT -->
+    <section class="py-28 bg-brand" id="contact" aria-labelledby="contact-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="reveal">
-          <div class="section-label">Get in Touch</div>
-          <h2 class="section-title" id="contact-title">We'd Love to Hear From You</h2>
+          <p class="font-semibold text-xs tracking-[3px] uppercase text-tan mb-3">Get in Touch</p>
+          <h2 class="font-display font-bold text-[clamp(36px,5vw,56px)] uppercase leading-[1.05] -tracking-tight text-white" id="contact-title">We'd Love to Hear From You</h2>
         </div>
-        <div class="contact-layout">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 mt-12">
           <div class="reveal reveal-d1">
-            <div class="contact-methods-list">
-              <div class="contact-method">
-                <div class="contact-method-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                  </svg>
+            <div class="flex flex-col gap-9">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 border border-white/15 flex items-center justify-center shrink-0 hover:border-accent transition-colors">
+                  <svg class="w-[18px] h-[18px] stroke-muted-light" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
                 </div>
                 <div>
-                  <div class="contact-method-label">Phone</div>
-                  <!-- PLACEHOLDER: Replace with real phone number -->
-                  <div class="contact-method-value"><a href="tel:+18047946774">(804) 794-6774</a></div>
+                  <p class="text-[11px] tracking-[2px] uppercase text-muted mb-1">Phone</p>
+                  <p class="font-semibold text-[17px] text-white"><a href="tel:+18047946774" class="no-underline text-white hover:text-accent transition-colors">(804) 794-6774</a></p>
                 </div>
               </div>
-              <div class="contact-method">
-                <div class="contact-method-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/>
-                  </svg>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 border border-white/15 flex items-center justify-center shrink-0 hover:border-accent transition-colors">
+                  <svg class="w-[18px] h-[18px] stroke-muted-light" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
                 </div>
                 <div>
-                  <div class="contact-method-label">Email</div>
+                  <p class="text-[11px] tracking-[2px] uppercase text-muted mb-1">Email</p>
                   <!-- PLACEHOLDER: Replace with real email -->
-                  <div class="contact-method-value"><a href="mailto:email@example.com">email@example.com</a></div>
+                  <p class="font-semibold text-[17px] text-white"><a href="mailto:email@example.com" class="no-underline text-white hover:text-accent transition-colors">email@example.com</a></p>
                 </div>
               </div>
-              <div class="contact-method">
-                <div class="contact-method-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
-                  </svg>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 border border-white/15 flex items-center justify-center shrink-0 hover:border-accent transition-colors">
+                  <svg class="w-[18px] h-[18px] stroke-muted-light" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
                 </div>
                 <div>
-                  <div class="contact-method-label">Location</div>
-                  <div class="contact-method-value">Richmond, VA 23235</div>
+                  <p class="text-[11px] tracking-[2px] uppercase text-muted mb-1">Location</p>
+                  <p class="font-semibold text-[17px] text-white">1112 Carmia Way, Richmond, VA 23235</p>
                 </div>
               </div>
             </div>
-            <div class="contact-social" aria-label="Social media links">
-              <a href="#" aria-label="Follow us on Facebook" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            <div class="flex gap-3 mt-9">
+              <a href="https://www.facebook.com/myrnasbootsnbits" aria-label="Follow us on Facebook" target="_blank" rel="noopener" class="w-10 h-10 border border-white/12 flex items-center justify-center no-underline hover:border-accent transition-colors">
+                <svg class="w-4 h-4 fill-muted-light" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
               </a>
-              <a href="#" aria-label="Follow us on Instagram" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              <a href="#" aria-label="Follow us on Instagram" target="_blank" rel="noopener" class="w-10 h-10 border border-white/12 flex items-center justify-center no-underline hover:border-accent transition-colors">
+                <svg class="w-4 h-4 fill-muted-light" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
               </a>
             </div>
           </div>
-
-          <form class="contact-form reveal reveal-d2" id="contactForm" aria-label="Contact form" novalidate>
-            <div class="form-group">
-              <label for="cf_name">Name</label>
-              <input class="form-input" id="cf_name" type="text" placeholder="Your name" required autocomplete="name" aria-describedby="cf_name_err">
-              <div class="form-error" id="cf_name_err" role="alert" aria-live="polite"></div>
+          <form class="flex flex-col gap-4 reveal reveal-d2" id="contactForm" aria-label="Contact form" novalidate>
+            <div class="flex flex-col gap-1.5">
+              <label for="cf_name" class="text-[11px] font-bold tracking-[2px] uppercase text-muted">Name</label>
+              <input class="px-4 py-4 border border-white/12 bg-white/4 text-white text-[15px] outline-none focus:border-accent transition-colors placeholder:text-white/20" id="cf_name" type="text" placeholder="Your name" required autocomplete="name" aria-describedby="cf_name_err">
+              <div class="text-xs text-red-500 min-h-[18px]" id="cf_name_err" role="alert" aria-live="polite"></div>
             </div>
-            <div class="form-group">
-              <label for="cf_email">Email</label>
-              <input class="form-input" id="cf_email" type="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="cf_email_err">
-              <div class="form-error" id="cf_email_err" role="alert" aria-live="polite"></div>
+            <div class="flex flex-col gap-1.5">
+              <label for="cf_email" class="text-[11px] font-bold tracking-[2px] uppercase text-muted">Email</label>
+              <input class="px-4 py-4 border border-white/12 bg-white/4 text-white text-[15px] outline-none focus:border-accent transition-colors placeholder:text-white/20" id="cf_email" type="email" placeholder="you@example.com" required autocomplete="email" aria-describedby="cf_email_err">
+              <div class="text-xs text-red-500 min-h-[18px]" id="cf_email_err" role="alert" aria-live="polite"></div>
             </div>
-            <div class="form-group">
-              <label for="cf_message">Message</label>
-              <textarea class="form-textarea" id="cf_message" placeholder="How can we help?" required rows="5" aria-describedby="cf_msg_err"></textarea>
-              <div class="form-error" id="cf_msg_err" role="alert" aria-live="polite"></div>
+            <div class="flex flex-col gap-1.5">
+              <label for="cf_message" class="text-[11px] font-bold tracking-[2px] uppercase text-muted">Message</label>
+              <textarea class="px-4 py-4 border border-white/12 bg-white/4 text-white text-[15px] outline-none focus:border-accent transition-colors placeholder:text-white/20 min-h-[120px] resize-y" id="cf_message" placeholder="How can we help?" required rows="5" aria-describedby="cf_msg_err"></textarea>
+              <div class="text-xs text-red-500 min-h-[18px]" id="cf_msg_err" role="alert" aria-live="polite"></div>
             </div>
-            <button type="submit" class="form-submit">Send Message</button>
-            <div class="form-success" role="status">Thanks for reaching out! We'll get back to you shortly.</div>
+            <button type="submit" class="self-start px-10 py-4 bg-accent text-white border-none font-bold text-[13px] tracking-[2px] uppercase cursor-pointer hover:bg-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Send Message</button>
+            <div class="form-success p-4 bg-green-500/15 text-green-400 font-medium text-sm" role="status">Thanks for reaching out! We'll get back to you shortly.</div>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- ── NEWSLETTER ────────────────────────────────── -->
-    <section class="newsletter" aria-labelledby="newsletter-title">
-      <div class="container">
+    <!-- NEWSLETTER -->
+    <section class="py-20 bg-surface text-center" aria-labelledby="newsletter-title">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="reveal">
-          <h2 class="newsletter-title" id="newsletter-title">Stay in the Loop</h2>
-          <p class="newsletter-sub">New arrivals, sales, and shop events &mdash; straight to your inbox.</p>
+          <h2 class="font-display font-bold text-[clamp(28px,4vw,40px)] uppercase tracking-wide text-brand mb-2" id="newsletter-title">Stay in the Loop</h2>
+          <p class="text-[15px] text-muted mb-8">New arrivals, sales, and shop events &mdash; straight to your inbox.</p>
         </div>
-        <form class="newsletter-form reveal reveal-d1" id="newsletterForm" aria-label="Newsletter signup" novalidate>
+        <form class="flex max-w-[480px] mx-auto reveal reveal-d1" id="newsletterForm" aria-label="Newsletter signup" novalidate>
           <label for="nl_email" class="sr-only">Email address</label>
-          <input class="newsletter-input" id="nl_email" type="email" placeholder="your@email.com" required autocomplete="email">
-          <button type="submit" class="newsletter-btn">Subscribe</button>
+          <input class="flex-1 px-5 py-4 border border-border border-r-0 bg-white text-brand text-[15px] outline-none focus:border-brand placeholder:text-muted-light" id="nl_email" type="email" placeholder="your@email.com" required autocomplete="email">
+          <button type="submit" class="px-8 py-4 bg-brand text-white border border-brand font-bold text-[13px] tracking-[2px] uppercase cursor-pointer hover:bg-brand-dark transition-colors whitespace-nowrap">Subscribe</button>
         </form>
-        <div class="newsletter-msg" role="status" aria-live="polite"></div>
-        <div class="newsletter-fine reveal reveal-d2">No spam, ever. Unsubscribe anytime.</div>
+        <div class="newsletter-msg mt-3 text-[13px] min-h-[20px]" role="status" aria-live="polite"></div>
+        <p class="text-[11px] text-muted-light mt-4 reveal reveal-d2">No spam, ever. Unsubscribe anytime.</p>
       </div>
     </section>
 
   </main>
 
-  <!-- ── FOOTER ──────────────────────────────────────── -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-brand">Myrna's Boots 'N' Bits</div>
-      <div class="footer-copy">&copy; 2025 Myrna's Boots 'N' Bits. All rights reserved. Richmond, Virginia.</div>
+  <!-- FOOTER -->
+  <footer class="py-8 bg-brand border-t border-white/5 text-center" role="contentinfo">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+      <p class="font-display font-bold text-sm text-white uppercase tracking-[2px] mb-2">Myrna's Boots 'N' Bits</p>
+      <p class="text-xs text-muted">&copy; 2025 Myrna's Boots 'N' Bits. All rights reserved. Richmond, Virginia.</p>
     </div>
   </footer>
 
-  <!-- ── BACK TO TOP ─────────────────────────────────── -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <!-- BACK TO TOP -->
+  <button class="back-to-top fixed bottom-6 right-6 w-11 h-11 bg-brand text-white border border-white/10 cursor-pointer flex items-center justify-center z-[900] hover:bg-accent hover:border-accent transition-colors" id="backToTop" aria-label="Back to top">
+    <svg class="w-[18px] h-[18px] stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <!-- ── LIGHTBOX ────────────────────────────────────── -->
+  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
-    <button class="lightbox-close" aria-label="Close lightbox">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    <button class="absolute top-5 right-5 w-11 h-11 bg-transparent border border-white/15 cursor-pointer flex items-center justify-center hover:border-white transition-colors" aria-label="Close lightbox">
+      <svg class="w-[18px] h-[18px] stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
-    <button class="lightbox-nav lightbox-prev" aria-label="Previous image">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    <button class="absolute left-5 top-1/2 -translate-y-1/2 w-11 h-11 bg-transparent border border-white/15 cursor-pointer flex items-center justify-center hover:border-white transition-colors" aria-label="Previous image">
+      <svg class="w-[18px] h-[18px] stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
     <div class="lightbox-content"></div>
-    <button class="lightbox-nav lightbox-next" aria-label="Next image">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    <button class="absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 bg-transparent border border-white/15 cursor-pointer flex items-center justify-center hover:border-white transition-colors" aria-label="Next image">
+      <svg class="w-[18px] h-[18px] stroke-white" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
     </button>
-    <div class="lightbox-counter" aria-live="polite"></div>
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-muted tracking-[2px]" aria-live="polite"></div>
   </div>
 
 </body>

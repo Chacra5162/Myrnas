@@ -4,10 +4,11 @@ export function initLightbox() {
 
   const items = document.querySelectorAll('.gallery-item[data-lightbox]');
   const content = lightbox.querySelector('.lightbox-content');
-  const counter = lightbox.querySelector('.lightbox-counter');
-  const closeBtn = lightbox.querySelector('.lightbox-close');
-  const prevBtn = lightbox.querySelector('.lightbox-prev');
-  const nextBtn = lightbox.querySelector('.lightbox-next');
+  const buttons = lightbox.querySelectorAll('button');
+  const closeBtn = buttons[0];
+  const prevBtn = buttons[1];
+  const nextBtn = buttons[2];
+  const counter = lightbox.querySelector('[aria-live="polite"]');
 
   let current = 0;
   let triggerEl = null;
@@ -18,12 +19,12 @@ export function initLightbox() {
     const src = item.getAttribute('data-lightbox');
 
     if (src) {
-      content.innerHTML = `<img class="lightbox-img" src="${src}" alt="Gallery image ${index + 1}">`;
+      content.innerHTML = `<img class="max-w-[90vw] max-h-[85vh] object-contain" src="${src}" alt="Gallery image ${index + 1}">`;
     } else {
-      content.innerHTML = '<div class="lightbox-placeholder">Photo coming soon</div>';
+      content.innerHTML = '<div class="w-[60vw] max-w-[600px] aspect-[4/3] bg-[#2D2D2D] flex items-center justify-center text-[#6B6B6B] text-[13px] tracking-[2px] uppercase">Photo coming soon</div>';
     }
 
-    counter.textContent = `${index + 1} / ${items.length}`;
+    if (counter) counter.textContent = `${index + 1} / ${items.length}`;
     lightbox.classList.add('active');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -47,18 +48,13 @@ export function initLightbox() {
 
     item.addEventListener('click', () => { triggerEl = item; show(i); });
     item.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerEl = item;
-        show(i);
-      }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerEl = item; show(i); }
     });
   });
 
   closeBtn.addEventListener('click', hide);
   prevBtn.addEventListener('click', prev);
   nextBtn.addEventListener('click', next);
-
   lightbox.addEventListener('click', e => { if (e.target === lightbox) hide(); });
 
   document.addEventListener('keydown', e => {
@@ -68,7 +64,6 @@ export function initLightbox() {
     if (e.key === 'ArrowRight') next();
   });
 
-  // Focus trap
   lightbox.addEventListener('keydown', e => {
     if (e.key !== 'Tab' || !lightbox.classList.contains('active')) return;
     const focusable = lightbox.querySelectorAll('button');
