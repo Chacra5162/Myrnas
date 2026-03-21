@@ -39,7 +39,7 @@
   z-index: 1;
 }
 
-.shop-card-icon { font-size: 32px; margin-bottom: 12px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+.shop-card-icon { margin-bottom: 12px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); line-height: 0; }
 
 .shop-card-name {
   font-family: var(--font-display);

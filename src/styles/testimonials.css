@@ -15,10 +15,8 @@
 }
 
 .testimonial-stars {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: 2px;
   margin-bottom: 16px;
+  line-height: 0;
 }
 
 .testimonial-quote {
@@ -32,12 +30,12 @@
 .testimonial-quote::before {
   content: '\201C';
   font-family: var(--font-display);
-  font-size: 48px;
+  font-size: 56px;
   color: var(--tan);
-  opacity: 0.3;
+  opacity: 0.2;
   position: absolute;
-  top: 16px;
-  right: 20px;
+  top: 12px;
+  right: 24px;
   line-height: 1;
 }
 
