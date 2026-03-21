@@ -1,0 +1,11 @@
+{
+  "name": "Myrna's Boots & Bits",
+  "short_name": "Myrna's",
+  "theme_color": "#5C3D2E",
+  "background_color": "#F5F0E8",
+  "display": "browser",
+  "start_url": "/Myrnas/",
+  "icons": [
+    { "src": "/Myrnas/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

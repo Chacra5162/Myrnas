@@ -1,0 +1,9 @@
+.footer { padding: 40px 0; background: #1A110B; text-align: center; }
+.footer-brand { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: var(--tan); margin-bottom: 12px; }
+.footer-copy { font-size: 13px; color: rgba(212, 167, 106, 0.4); }
+
+@media print {
+  .footer { background: none; color: var(--charcoal); }
+  .footer-brand { color: var(--charcoal); }
+  .footer-copy { color: var(--charcoal); }
+}

@@ -1,0 +1,43 @@
+.announcement-bar {
+  background: var(--rust);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 10px 48px 10px 24px;
+  position: relative;
+  z-index: 1001;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+}
+
+.announcement-bar a {
+  color: var(--tan-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.announcement-bar a:hover { color: var(--cream); }
+
+.announcement-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  line-height: 1;
+}
+
+.announcement-close:hover { opacity: 1; }
+
+.announcement-bar[hidden] { display: none; }
+
+body.has-announcement .nav { top: var(--announce-height); }
