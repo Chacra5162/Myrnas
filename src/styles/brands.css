@@ -1,7 +1,7 @@
 .brands {
-  padding: 60px 0;
-  background: var(--saddle-deep);
-  border-top: 1px solid rgba(212, 167, 106, 0.1);
+  padding: 48px 0;
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,0.06);
 }
 
 .brands-label {
@@ -10,9 +10,8 @@
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--tan);
-  opacity: 0.5;
-  margin-bottom: 32px;
+  color: var(--gray);
+  margin-bottom: 28px;
 }
 
 .brands-grid {
@@ -26,18 +25,19 @@
 
 .brands-grid li {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 18px;
-  color: var(--tan);
-  opacity: 0.35;
-  transition: opacity 0.3s;
-  letter-spacing: 1px;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--white);
+  opacity: 0.25;
+  transition: opacity 0.2s;
+  letter-spacing: 2px;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.brands-grid li:hover { opacity: 0.8; }
+.brands-grid li:hover { opacity: 0.6; }
 
 @media (max-width: 768px) {
-  .brands-grid { gap: 24px 36px; }
-  .brands-grid li { font-size: 15px; }
+  .brands-grid { gap: 20px 32px; }
+  .brands-grid li { font-size: 13px; }
 }

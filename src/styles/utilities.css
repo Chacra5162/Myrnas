@@ -1,34 +1,34 @@
 .container {
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .container { padding: 0 48px; }
 }
 
 .section-label {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: var(--rust);
+  color: var(--accent);
   margin-bottom: 12px;
 }
 
 .section-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(32px, 5vw, 48px);
-  color: var(--saddle-deep);
-  line-height: 1.15;
-  margin-bottom: 20px;
+  font-size: clamp(36px, 5vw, 56px);
+  color: var(--black);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
 }
 
-.section-title em {
-  font-style: italic;
-  color: var(--rust);
-}
-
-/* Screen-reader only */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -41,41 +41,23 @@
   border: 0;
 }
 
-/* Skip link */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
   z-index: 100000;
-  background: var(--saddle-deep);
-  color: var(--cream);
+  background: var(--black);
+  color: var(--white);
   padding: 12px 24px;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
-  border-radius: 0 0 6px 6px;
   transition: top 0.2s;
 }
 
-.skip-link:focus {
-  top: 0;
-  outline: none;
-}
+.skip-link:focus { top: 0; outline: none; }
 
-/* Tooled leather border */
-.tooled-border {
-  height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--tan) 0px, var(--tan) 14px,
-    transparent 14px, transparent 18px,
-    var(--rust) 18px, var(--rust) 20px,
-    transparent 20px, transparent 24px
-  );
-  opacity: 0.4;
-}
-
-/* Dark section overrides */
+/* Section dark variant */
+.section--dark { background: var(--black); }
 .section--dark .section-label { color: var(--tan); }
-.section--dark .section-title { color: var(--cream); }
-.section--dark .section-title em { color: var(--tan); }
+.section--dark .section-title { color: var(--white); }

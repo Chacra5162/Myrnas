@@ -2,9 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 10000;
-  background: rgba(26, 17, 11, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -15,27 +13,20 @@
 
 .lightbox.active { opacity: 1; visibility: visible; }
 
-.lightbox-img {
-  max-width: 90vw;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 2px;
-}
+.lightbox-img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
 
-/* Placeholder for when no real image exists */
 .lightbox-placeholder {
   width: 60vw;
   max-width: 600px;
   aspect-ratio: 4/3;
-  background: linear-gradient(135deg, var(--saddle), var(--saddle-deep));
+  background: var(--dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--tan);
-  font-size: 14px;
+  color: var(--gray);
+  font-size: 13px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  opacity: 0.5;
 }
 
 .lightbox-close {
@@ -44,37 +35,35 @@
   right: 20px;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: rgba(254, 252, 249, 0.1);
-  border: none;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.3s;
+  transition: border-color 0.2s;
 }
 
-.lightbox-close:hover { background: rgba(254, 252, 249, 0.2); }
-.lightbox-close svg { width: 20px; height: 20px; stroke: var(--cream); }
+.lightbox-close:hover { border-color: var(--white); }
+.lightbox-close svg { width: 18px; height: 18px; stroke: var(--white); }
 
 .lightbox-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(254, 252, 249, 0.1);
-  border: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.15);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.3s;
+  transition: border-color 0.2s;
 }
 
-.lightbox-nav:hover { background: rgba(254, 252, 249, 0.2); }
-.lightbox-nav svg { width: 20px; height: 20px; stroke: var(--cream); }
+.lightbox-nav:hover { border-color: var(--white); }
+.lightbox-nav svg { width: 18px; height: 18px; stroke: var(--white); }
 
 .lightbox-prev { left: 20px; }
 .lightbox-next { right: 20px; }
@@ -84,7 +73,7 @@
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 13px;
-  color: var(--tan);
-  opacity: 0.6;
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 2px;
 }

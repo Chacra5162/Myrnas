@@ -1,30 +1,32 @@
 :root {
-  --saddle: #5C3D2E;
-  --saddle-deep: #3E2518;
-  --tan: #D4A76A;
-  --tan-light: #E8C99B;
-  --cream: #F5F0E8;
-  --cream-dark: #EDE5D8;
-  --charcoal: #2C2C2C;
-  --rust: #B7603F;
-  --rust-light: #D4845F;
-  --white: #FEFCF9;
-  --gold: #C9A84C;
+  /* Near-black + white foundation, single accent */
+  --black: #1A1A1A;
+  --dark: #2D2D2D;
+  --gray: #6B6B6B;
+  --gray-light: #A0A0A0;
+  --border: #E0E0E0;
+  --off-white: #F5F5F3;
+  --white: #FFFFFF;
+  --accent: #B7603F;
+  --accent-hover: #9A4E32;
+  --tan: #C4A67D;
 
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  /* Typography — bold condensed display + clean body */
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
   --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  --focus-ring: 0 0 0 3px var(--rust-light);
+  --focus-ring: 0 0 0 3px rgba(183, 96, 63, 0.4);
 
   --space-xs: 8px;
   --space-sm: 16px;
   --space-md: 24px;
   --space-lg: 48px;
-  --space-xl: 100px;
+  --space-xl: 120px;
+  --space-2xl: 160px;
 
-  --nav-height: 72px;
-  --announce-height: 44px;
+  --nav-height: 64px;
+  --announce-height: 40px;
+  --max-width: 1440px;
 }

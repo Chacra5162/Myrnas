@@ -2,12 +2,11 @@
   position: fixed;
   bottom: 24px;
   right: 24px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--saddle);
-  color: var(--cream);
-  border: none;
+  width: 44px;
+  height: 44px;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.1);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -15,11 +14,10 @@
   z-index: 900;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 0.3s, visibility 0.3s, transform 0.3s var(--ease-out-expo), background 0.3s;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transform: translateY(8px);
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.2s;
 }
 
 .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
-.back-to-top:hover { background: var(--saddle-deep); }
-.back-to-top svg { width: 20px; height: 20px; stroke: var(--cream); }
+.back-to-top:hover { background: var(--accent); border-color: var(--accent); }
+.back-to-top svg { width: 18px; height: 18px; stroke: var(--white); }
